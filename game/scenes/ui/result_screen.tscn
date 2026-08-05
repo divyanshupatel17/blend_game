@@ -1,0 +1,332 @@
+[gd_scene load_steps=17 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/result_screen.gd" id="1_result"]
+[ext_resource type="Script" path="res://scripts/ui/blob_background.gd" id="2_blobs"]
+[ext_resource type="Script" path="res://scripts/ui/safe_area_container.gd" id="3_safe"]
+
+[sub_resource type="FontVariation" id="fv_display"]
+variation_embolden = 0.9
+spacing_glyph = 12
+
+[sub_resource type="FontVariation" id="fv_caps"]
+variation_embolden = 0.4
+spacing_glyph = 6
+
+[sub_resource type="LabelSettings" id="ls_verdict"]
+font = SubResource("fv_display")
+font_size = 110
+font_color = Color(1, 1, 1, 1)
+shadow_size = 8
+shadow_color = Color(0.227, 0.196, 0.169, 0.14)
+shadow_offset = Vector2(0, 6)
+
+[sub_resource type="LabelSettings" id="ls_score"]
+font = SubResource("fv_display")
+font_size = 150
+font_color = Color(0.227, 0.196, 0.169, 1)
+
+[sub_resource type="LabelSettings" id="ls_score_cap"]
+font = SubResource("fv_caps")
+font_size = 30
+font_color = Color(0.227, 0.196, 0.169, 0.6)
+
+[sub_resource type="LabelSettings" id="ls_row"]
+font = SubResource("fv_caps")
+font_size = 30
+font_color = Color(0.227, 0.196, 0.169, 0.8)
+
+[sub_resource type="LabelSettings" id="ls_badge"]
+font = SubResource("fv_caps")
+font_size = 36
+font_color = Color(1, 0.984, 0.957, 1)
+
+[sub_resource type="LabelSettings" id="ls_stats"]
+font = SubResource("fv_caps")
+font_size = 28
+font_color = Color(0.227, 0.196, 0.169, 0.6)
+
+[sub_resource type="StyleBoxFlat" id="sb_card"]
+bg_color = Color(1, 0.992, 0.969, 1)
+corner_radius_top_left = 32
+corner_radius_top_right = 32
+corner_radius_bottom_right = 32
+corner_radius_bottom_left = 32
+content_margin_left = 44.0
+content_margin_top = 36.0
+content_margin_right = 44.0
+content_margin_bottom = 36.0
+shadow_color = Color(0.227, 0.196, 0.169, 0.08)
+shadow_size = 20
+shadow_offset = Vector2(0, 8)
+
+[sub_resource type="StyleBoxFlat" id="sb_badge"]
+bg_color = Color(0.851, 0.416, 0.263, 1)
+corner_radius_top_left = 34
+corner_radius_top_right = 34
+corner_radius_bottom_right = 34
+corner_radius_bottom_left = 34
+content_margin_left = 40.0
+content_margin_top = 14.0
+content_margin_right = 40.0
+content_margin_bottom = 14.0
+shadow_color = Color(0.851, 0.416, 0.263, 0.35)
+shadow_size = 16
+shadow_offset = Vector2(0, 7)
+
+[sub_resource type="StyleBoxFlat" id="sb_button_normal"]
+bg_color = Color(0.851, 0.416, 0.263, 1)
+corner_radius_top_left = 66
+corner_radius_top_right = 66
+corner_radius_bottom_right = 66
+corner_radius_bottom_left = 66
+content_margin_left = 80.0
+content_margin_top = 36.0
+content_margin_right = 80.0
+content_margin_bottom = 36.0
+shadow_color = Color(0.851, 0.416, 0.263, 0.3)
+shadow_size = 18
+shadow_offset = Vector2(0, 9)
+
+[sub_resource type="StyleBoxFlat" id="sb_button_pressed"]
+bg_color = Color(0.753, 0.353, 0.216, 1)
+corner_radius_top_left = 66
+corner_radius_top_right = 66
+corner_radius_bottom_right = 66
+corner_radius_bottom_left = 66
+content_margin_left = 80.0
+content_margin_top = 36.0
+content_margin_right = 80.0
+content_margin_bottom = 36.0
+shadow_color = Color(0.851, 0.416, 0.263, 0.2)
+shadow_size = 5
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxEmpty" id="sb_focus"]
+
+[node name="ResultScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_result")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.965, 0.937, 0.894, 1)
+
+[node name="Blobs" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_blobs")
+
+[node name="SafeArea" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_safe")
+
+[node name="Layout" type="MarginContainer" parent="SafeArea"]
+layout_mode = 2
+theme_override_constants/margin_left = 56
+theme_override_constants/margin_top = 48
+theme_override_constants/margin_right = 56
+theme_override_constants/margin_bottom = 40
+
+[node name="Column" type="VBoxContainer" parent="SafeArea/Layout"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TopSpacer" type="Control" parent="SafeArea/Layout/Column"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="VerdictLabel" type="Label" parent="SafeArea/Layout/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "SURVIVED!"
+label_settings = SubResource("ls_verdict")
+horizontal_alignment = 1
+
+[node name="ScoreLabel" type="Label" parent="SafeArea/Layout/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "0"
+label_settings = SubResource("ls_score")
+horizontal_alignment = 1
+
+[node name="ScoreCap" type="Label" parent="SafeArea/Layout/Column"]
+layout_mode = 2
+text = "CAMOUFLAGE SCORE / 100"
+label_settings = SubResource("ls_score_cap")
+horizontal_alignment = 1
+
+[node name="BadgeWrap" type="CenterContainer" parent="SafeArea/Layout/Column"]
+layout_mode = 2
+
+[node name="BestBadge" type="PanelContainer" parent="SafeArea/Layout/Column/BadgeWrap"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_styles/panel = SubResource("sb_badge")
+
+[node name="BadgeLabel" type="Label" parent="SafeArea/Layout/Column/BadgeWrap/BestBadge"]
+layout_mode = 2
+text = "NEW BEST!"
+label_settings = SubResource("ls_badge")
+
+[node name="MidSpacer" type="Control" parent="SafeArea/Layout/Column"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="SubscoreCard" type="PanelContainer" parent="SafeArea/Layout/Column"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("sb_card")
+
+[node name="CardBox" type="VBoxContainer" parent="SafeArea/Layout/Column/SubscoreCard"]
+layout_mode = 2
+theme_override_constants/separation = 22
+
+[node name="ColorRow" type="HBoxContainer" parent="SafeArea/Layout/Column/SubscoreCard/CardBox"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="ColorName" type="Label" parent="SafeArea/Layout/Column/SubscoreCard/CardBox/ColorRow"]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+text = "COLOR MATCH"
+label_settings = SubResource("ls_row")
+
+[node name="ColorBar" type="ProgressBar" parent="SafeArea/Layout/Column/SubscoreCard/CardBox/ColorRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+show_percentage = false
+
+[node name="ColorValue" type="Label" parent="SafeArea/Layout/Column/SubscoreCard/CardBox/ColorRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(70, 0)
+layout_mode = 2
+text = "0"
+label_settings = SubResource("ls_row")
+horizontal_alignment = 2
+
+[node name="PositionRow" type="HBoxContainer" parent="SafeArea/Layout/Column/SubscoreCard/CardBox"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="PositionName" type="Label" parent="SafeArea/Layout/Column/SubscoreCard/CardBox/PositionRow"]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+text = "POSITION"
+label_settings = SubResource("ls_row")
+
+[node name="PositionBar" type="ProgressBar" parent="SafeArea/Layout/Column/SubscoreCard/CardBox/PositionRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+show_percentage = false
+
+[node name="PositionValue" type="Label" parent="SafeArea/Layout/Column/SubscoreCard/CardBox/PositionRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(70, 0)
+layout_mode = 2
+text = "0"
+label_settings = SubResource("ls_row")
+horizontal_alignment = 2
+
+[node name="ExposureRow" type="HBoxContainer" parent="SafeArea/Layout/Column/SubscoreCard/CardBox"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="ExposureName" type="Label" parent="SafeArea/Layout/Column/SubscoreCard/CardBox/ExposureRow"]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+text = "EXPOSURE"
+label_settings = SubResource("ls_row")
+
+[node name="ExposureBar" type="ProgressBar" parent="SafeArea/Layout/Column/SubscoreCard/CardBox/ExposureRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 20)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+show_percentage = false
+
+[node name="ExposureValue" type="Label" parent="SafeArea/Layout/Column/SubscoreCard/CardBox/ExposureRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(70, 0)
+layout_mode = 2
+text = "0"
+label_settings = SubResource("ls_row")
+horizontal_alignment = 2
+
+[node name="StatsLabel" type="Label" parent="SafeArea/Layout/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "BEST 0   •   ROUNDS 0   •   SURVIVED 0"
+label_settings = SubResource("ls_stats")
+horizontal_alignment = 1
+
+[node name="BottomSpacer" type="Control" parent="SafeArea/Layout/Column"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="AgainWrap" type="CenterContainer" parent="SafeArea/Layout/Column"]
+layout_mode = 2
+
+[node name="AgainButton" type="Button" parent="SafeArea/Layout/Column/AgainWrap"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(600, 136)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.984, 0.957, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.984, 0.957, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 0.984, 0.957, 1)
+theme_override_fonts/font = SubResource("fv_caps")
+theme_override_font_sizes/font_size = 46
+theme_override_styles/focus = SubResource("sb_focus")
+theme_override_styles/hover = SubResource("sb_button_normal")
+theme_override_styles/pressed = SubResource("sb_button_pressed")
+theme_override_styles/normal = SubResource("sb_button_normal")
+text = "PLAY AGAIN"
+
+[node name="HomeWrap" type="CenterContainer" parent="SafeArea/Layout/Column"]
+layout_mode = 2
+
+[node name="HomeButton" type="Button" parent="SafeArea/Layout/Column/HomeWrap"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.227, 0.196, 0.169, 0.7)
+theme_override_colors/font_pressed_color = Color(0.227, 0.196, 0.169, 1)
+theme_override_colors/font_hover_color = Color(0.227, 0.196, 0.169, 1)
+theme_override_colors/font_focus_color = Color(0.227, 0.196, 0.169, 0.7)
+theme_override_fonts/font = SubResource("fv_caps")
+theme_override_font_sizes/font_size = 34
+theme_override_styles/focus = SubResource("sb_focus")
+theme_override_styles/hover = SubResource("sb_focus")
+theme_override_styles/pressed = SubResource("sb_focus")
+theme_override_styles/normal = SubResource("sb_focus")
+text = "HOME"
+
+[node name="FootSpacer" type="Control" parent="SafeArea/Layout/Column"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 16)

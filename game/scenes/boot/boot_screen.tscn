@@ -1,0 +1,280 @@
+[gd_scene load_steps=19 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/boot_screen.gd" id="1_boot"]
+[ext_resource type="Script" path="res://scripts/ui/blob_background.gd" id="2_blobs"]
+[ext_resource type="Script" path="res://scripts/ui/safe_area_container.gd" id="3_safe"]
+[ext_resource type="Script" path="res://scripts/ui/tap_pulse.gd" id="4_pulse"]
+
+[sub_resource type="FontVariation" id="fv_display"]
+variation_embolden = 0.9
+spacing_glyph = 14
+
+[sub_resource type="FontVariation" id="fv_caps"]
+variation_embolden = 0.4
+spacing_glyph = 6
+
+[sub_resource type="LabelSettings" id="ls_status"]
+font = SubResource("fv_caps")
+font_size = 30
+font_color = Color(0.227, 0.196, 0.169, 0.6)
+
+[sub_resource type="LabelSettings" id="ls_title"]
+font = SubResource("fv_display")
+font_size = 168
+font_color = Color(0.227, 0.196, 0.169, 1)
+shadow_size = 10
+shadow_color = Color(0.227, 0.196, 0.169, 0.12)
+shadow_offset = Vector2(0, 8)
+
+[sub_resource type="LabelSettings" id="ls_subtitle"]
+font_size = 42
+font_color = Color(0.227, 0.196, 0.169, 0.72)
+
+[sub_resource type="LabelSettings" id="ls_feedback"]
+font_size = 34
+font_color = Color(0.76, 0.42, 0.26, 1)
+
+[sub_resource type="LabelSettings" id="ls_card_title"]
+font = SubResource("fv_caps")
+font_size = 26
+font_color = Color(0.227, 0.196, 0.169, 0.45)
+
+[sub_resource type="LabelSettings" id="ls_card_row"]
+font_size = 30
+font_color = Color(0.227, 0.196, 0.169, 0.82)
+
+[sub_resource type="LabelSettings" id="ls_footer"]
+font = SubResource("fv_caps")
+font_size = 26
+font_color = Color(0.227, 0.196, 0.169, 0.4)
+
+[sub_resource type="StyleBoxFlat" id="sb_button_normal"]
+bg_color = Color(0.851, 0.416, 0.263, 1)
+corner_radius_top_left = 65
+corner_radius_top_right = 65
+corner_radius_bottom_right = 65
+corner_radius_bottom_left = 65
+content_margin_left = 80.0
+content_margin_top = 40.0
+content_margin_right = 80.0
+content_margin_bottom = 40.0
+shadow_color = Color(0.851, 0.416, 0.263, 0.3)
+shadow_size = 20
+shadow_offset = Vector2(0, 10)
+
+[sub_resource type="StyleBoxFlat" id="sb_button_hover"]
+bg_color = Color(0.878, 0.463, 0.31, 1)
+corner_radius_top_left = 65
+corner_radius_top_right = 65
+corner_radius_bottom_right = 65
+corner_radius_bottom_left = 65
+content_margin_left = 80.0
+content_margin_top = 40.0
+content_margin_right = 80.0
+content_margin_bottom = 40.0
+shadow_color = Color(0.851, 0.416, 0.263, 0.35)
+shadow_size = 24
+shadow_offset = Vector2(0, 12)
+
+[sub_resource type="StyleBoxFlat" id="sb_button_pressed"]
+bg_color = Color(0.753, 0.353, 0.216, 1)
+corner_radius_top_left = 65
+corner_radius_top_right = 65
+corner_radius_bottom_right = 65
+corner_radius_bottom_left = 65
+content_margin_left = 80.0
+content_margin_top = 40.0
+content_margin_right = 80.0
+content_margin_bottom = 40.0
+shadow_color = Color(0.851, 0.416, 0.263, 0.2)
+shadow_size = 6
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxEmpty" id="sb_button_focus"]
+
+[sub_resource type="StyleBoxFlat" id="sb_card"]
+bg_color = Color(1, 0.992, 0.969, 1)
+corner_radius_top_left = 28
+corner_radius_top_right = 28
+corner_radius_bottom_right = 28
+corner_radius_bottom_left = 28
+shadow_color = Color(0.227, 0.196, 0.169, 0.08)
+shadow_size = 20
+shadow_offset = Vector2(0, 8)
+
+[node name="BootScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_boot")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.965, 0.937, 0.894, 1)
+
+[node name="Blobs" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_blobs")
+
+[node name="SafeArea" type="MarginContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_safe")
+
+[node name="Layout" type="MarginContainer" parent="SafeArea"]
+layout_mode = 2
+theme_override_constants/margin_left = 56
+theme_override_constants/margin_top = 48
+theme_override_constants/margin_right = 56
+theme_override_constants/margin_bottom = 36
+
+[node name="Column" type="VBoxContainer" parent="SafeArea/Layout"]
+layout_mode = 2
+
+[node name="StatusLabel" type="Label" parent="SafeArea/Layout/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "PHASE 1 • DEVICE TEST"
+label_settings = SubResource("ls_status")
+horizontal_alignment = 1
+
+[node name="TopSpacer" type="Control" parent="SafeArea/Layout/Column"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 3.0
+
+[node name="TitleLabel" type="Label" parent="SafeArea/Layout/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "BLEND"
+label_settings = SubResource("ls_title")
+horizontal_alignment = 1
+
+[node name="SubtitleLabel" type="Label" parent="SafeArea/Layout/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Hide in plain sight."
+label_settings = SubResource("ls_subtitle")
+horizontal_alignment = 1
+
+[node name="MidSpacer" type="Control" parent="SafeArea/Layout/Column"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 3.0
+
+[node name="ButtonWrap" type="CenterContainer" parent="SafeArea/Layout/Column"]
+layout_mode = 2
+
+[node name="TapPulse" type="Control" parent="SafeArea/Layout/Column/ButtonWrap"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 2
+script = ExtResource("4_pulse")
+
+[node name="TestButton" type="Button" parent="SafeArea/Layout/Column/ButtonWrap"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(560, 130)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.984, 0.957, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.984, 0.957, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 0.984, 0.957, 1)
+theme_override_colors/font_hover_pressed_color = Color(1, 0.984, 0.957, 1)
+theme_override_fonts/font = SubResource("fv_caps")
+theme_override_font_sizes/font_size = 44
+theme_override_styles/focus = SubResource("sb_button_focus")
+theme_override_styles/hover = SubResource("sb_button_hover")
+theme_override_styles/pressed = SubResource("sb_button_pressed")
+theme_override_styles/normal = SubResource("sb_button_normal")
+text = "TEST INPUT"
+
+[node name="FeedbackSpacer" type="Control" parent="SafeArea/Layout/Column"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 36)
+
+[node name="FeedbackLabel" type="Label" parent="SafeArea/Layout/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Tap TEST INPUT to verify input"
+label_settings = SubResource("ls_feedback")
+horizontal_alignment = 1
+
+[node name="BottomSpacer" type="Control" parent="SafeArea/Layout/Column"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.0
+
+[node name="DebugCard" type="PanelContainer" parent="SafeArea/Layout/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_styles/panel = SubResource("sb_card")
+
+[node name="CardMargin" type="MarginContainer" parent="SafeArea/Layout/Column/DebugCard"]
+layout_mode = 2
+theme_override_constants/margin_left = 40
+theme_override_constants/margin_top = 30
+theme_override_constants/margin_right = 40
+theme_override_constants/margin_bottom = 30
+
+[node name="CardColumn" type="VBoxContainer" parent="SafeArea/Layout/Column/DebugCard/CardMargin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="CardTitle" type="Label" parent="SafeArea/Layout/Column/DebugCard/CardMargin/CardColumn"]
+layout_mode = 2
+text = "DEVICE"
+label_settings = SubResource("ls_card_title")
+
+[node name="ViewportLabel" type="Label" parent="SafeArea/Layout/Column/DebugCard/CardMargin/CardColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Viewport  —"
+label_settings = SubResource("ls_card_row")
+
+[node name="PlatformLabel" type="Label" parent="SafeArea/Layout/Column/DebugCard/CardMargin/CardColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Platform  —"
+label_settings = SubResource("ls_card_row")
+
+[node name="InputLabel" type="Label" parent="SafeArea/Layout/Column/DebugCard/CardMargin/CardColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Input  —"
+label_settings = SubResource("ls_card_row")
+
+[node name="SafeAreaLabel" type="Label" parent="SafeArea/Layout/Column/DebugCard/CardMargin/CardColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Safe area  —"
+label_settings = SubResource("ls_card_row")
+
+[node name="FooterSpacer" type="Control" parent="SafeArea/Layout/Column"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 24)
+
+[node name="FooterLabel" type="Label" parent="SafeArea/Layout/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Foundation Build"
+label_settings = SubResource("ls_footer")
+horizontal_alignment = 1

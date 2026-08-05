@@ -1,0 +1,385 @@
+[gd_scene load_steps=20 format=3]
+
+[ext_resource type="Script" path="res://scripts/game/bedroom_level.gd" id="1_level"]
+[ext_resource type="Script" path="res://scripts/game/bedroom_room.gd" id="2_room"]
+[ext_resource type="PackedScene" path="res://scenes/game/player_character.tscn" id="3_player"]
+[ext_resource type="PackedScene" path="res://scenes/game/hunter.tscn" id="4_hunter"]
+[ext_resource type="Script" path="res://scripts/ui/safe_area_container.gd" id="5_safe"]
+
+[sub_resource type="FontVariation" id="fv_caps"]
+variation_embolden = 0.4
+spacing_glyph = 6
+
+[sub_resource type="LabelSettings" id="ls_time"]
+font = SubResource("fv_caps")
+font_size = 84
+font_color = Color(1, 0.984, 0.957, 1)
+
+[sub_resource type="LabelSettings" id="ls_hint"]
+font_size = 30
+font_color = Color(0.227, 0.196, 0.169, 0.75)
+
+[sub_resource type="LabelSettings" id="ls_card_title"]
+font = SubResource("fv_caps")
+font_size = 44
+font_color = Color(0.227, 0.196, 0.169, 1)
+
+[sub_resource type="LabelSettings" id="ls_step_num"]
+font = SubResource("fv_caps")
+font_size = 44
+font_color = Color(1, 0.984, 0.957, 1)
+
+[sub_resource type="LabelSettings" id="ls_step_cap"]
+font = SubResource("fv_caps")
+font_size = 26
+font_color = Color(0.227, 0.196, 0.169, 0.8)
+
+[sub_resource type="StyleBoxFlat" id="sb_timer_chip"]
+bg_color = Color(0.16, 0.13, 0.11, 0.55)
+corner_radius_top_left = 34
+corner_radius_top_right = 34
+corner_radius_bottom_right = 34
+corner_radius_bottom_left = 34
+content_margin_left = 42.0
+content_margin_top = 14.0
+content_margin_right = 42.0
+content_margin_bottom = 20.0
+
+[sub_resource type="StyleBoxFlat" id="sb_button_normal"]
+bg_color = Color(0.851, 0.416, 0.263, 1)
+corner_radius_top_left = 60
+corner_radius_top_right = 60
+corner_radius_bottom_right = 60
+corner_radius_bottom_left = 60
+content_margin_left = 70.0
+content_margin_top = 34.0
+content_margin_right = 70.0
+content_margin_bottom = 34.0
+shadow_color = Color(0.851, 0.416, 0.263, 0.3)
+shadow_size = 18
+shadow_offset = Vector2(0, 9)
+
+[sub_resource type="StyleBoxFlat" id="sb_button_pressed"]
+bg_color = Color(0.753, 0.353, 0.216, 1)
+corner_radius_top_left = 60
+corner_radius_top_right = 60
+corner_radius_bottom_right = 60
+corner_radius_bottom_left = 60
+content_margin_left = 70.0
+content_margin_top = 34.0
+content_margin_right = 70.0
+content_margin_bottom = 34.0
+shadow_color = Color(0.851, 0.416, 0.263, 0.2)
+shadow_size = 5
+shadow_offset = Vector2(0, 3)
+
+[sub_resource type="StyleBoxEmpty" id="sb_button_focus"]
+
+[sub_resource type="StyleBoxFlat" id="sb_card"]
+bg_color = Color(1, 0.992, 0.969, 1)
+corner_radius_top_left = 32
+corner_radius_top_right = 32
+corner_radius_bottom_right = 32
+corner_radius_bottom_left = 32
+shadow_color = Color(0.16, 0.13, 0.11, 0.18)
+shadow_size = 30
+shadow_offset = Vector2(0, 10)
+
+[sub_resource type="StyleBoxFlat" id="sb_step_chip"]
+bg_color = Color(0.851, 0.416, 0.263, 1)
+corner_radius_top_left = 48
+corner_radius_top_right = 48
+corner_radius_bottom_right = 48
+corner_radius_bottom_left = 48
+
+[sub_resource type="StyleBoxFlat" id="sb_bar_bg"]
+bg_color = Color(0.16, 0.13, 0.11, 0.25)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[sub_resource type="StyleBoxFlat" id="sb_bar_fill"]
+bg_color = Color(0.97, 0.85, 0.55, 1)
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+
+[node name="BedroomLevel" type="Node2D"]
+script = ExtResource("1_level")
+
+[node name="Room" type="Node2D" parent="."]
+unique_name_in_owner = true
+script = ExtResource("2_room")
+
+[node name="Player" parent="." instance=ExtResource("3_player")]
+unique_name_in_owner = true
+position = Vector2(450, 1500)
+scale = Vector2(0.85, 0.85)
+
+[node name="HunterNode" parent="." instance=ExtResource("4_hunter")]
+unique_name_in_owner = true
+position = Vector2(330, 1268)
+
+[node name="Camera" type="Camera2D" parent="."]
+unique_name_in_owner = true
+position = Vector2(540, 960)
+
+[node name="HideTimer" type="Timer" parent="."]
+unique_name_in_owner = true
+
+[node name="HUD" type="CanvasLayer" parent="."]
+
+[node name="SafeArea" type="MarginContainer" parent="HUD"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("5_safe")
+
+[node name="HudRoot" type="Control" parent="HUD/SafeArea"]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="HudControls" type="Control" parent="HUD/SafeArea/HudRoot"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="TimerChip" type="PanelContainer" parent="HUD/SafeArea/HudRoot/HudControls"]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -170.0
+offset_top = 26.0
+offset_right = 170.0
+offset_bottom = 190.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="TimerBox" type="VBoxContainer" parent="HUD/SafeArea/HudRoot/HudControls/TimerChip"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TimeLabel" type="Label" parent="HUD/SafeArea/HudRoot/HudControls/TimerChip/TimerBox"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "14"
+label_settings = SubResource("ls_time")
+horizontal_alignment = 1
+
+[node name="TimeBar" type="ProgressBar" parent="HUD/SafeArea/HudRoot/HudControls/TimerChip/TimerBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+theme_override_styles/background = SubResource("sb_bar_bg")
+theme_override_styles/fill = SubResource("sb_bar_fill")
+max_value = 14.0
+value = 14.0
+show_percentage = false
+
+[node name="HintLabel" type="Label" parent="HUD/SafeArea/HudRoot/HudControls"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -450.0
+offset_top = 208.0
+offset_right = 450.0
+offset_bottom = 252.0
+grow_horizontal = 2
+text = "Tap a body part, then tap something in the room"
+label_settings = SubResource("ls_hint")
+horizontal_alignment = 1
+
+[node name="ReadyButton" type="Button" parent="HUD/SafeArea/HudRoot/HudControls"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -240.0
+offset_top = -168.0
+offset_right = 240.0
+offset_bottom = -48.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 0.984, 0.957, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.984, 0.957, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 0.984, 0.957, 1)
+theme_override_fonts/font = SubResource("fv_caps")
+theme_override_font_sizes/font_size = 46
+theme_override_styles/focus = SubResource("sb_button_focus")
+theme_override_styles/hover = SubResource("sb_button_normal")
+theme_override_styles/pressed = SubResource("sb_button_pressed")
+theme_override_styles/normal = SubResource("sb_button_normal")
+text = "READY"
+
+[node name="TutorialOverlay" type="Control" parent="HUD/SafeArea/HudRoot"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Dim" type="ColorRect" parent="HUD/SafeArea/HudRoot/TutorialOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.16, 0.13, 0.11, 0.45)
+
+[node name="Center" type="CenterContainer" parent="HUD/SafeArea/HudRoot/TutorialOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Card" type="PanelContainer" parent="HUD/SafeArea/HudRoot/TutorialOverlay/Center"]
+layout_mode = 2
+theme_override_styles/panel = SubResource("sb_card")
+
+[node name="CardMargin" type="MarginContainer" parent="HUD/SafeArea/HudRoot/TutorialOverlay/Center/Card"]
+layout_mode = 2
+theme_override_constants/margin_left = 56
+theme_override_constants/margin_top = 48
+theme_override_constants/margin_right = 56
+theme_override_constants/margin_bottom = 48
+
+[node name="CardBox" type="VBoxContainer" parent="HUD/SafeArea/HudRoot/TutorialOverlay/Center/Card/CardMargin"]
+layout_mode = 2
+theme_override_constants/separation = 36
+
+[node name="TutTitle" type="Label" parent="HUD/SafeArea/HudRoot/TutorialOverlay/Center/Card/CardMargin/CardBox"]
+layout_mode = 2
+text = "HOW TO HIDE"
+label_settings = SubResource("ls_card_title")
+horizontal_alignment = 1
+
+[node name="Steps" type="HBoxContainer" parent="HUD/SafeArea/HudRoot/TutorialOverlay/Center/Card/CardMargin/CardBox"]
+layout_mode = 2
+theme_override_constants/separation = 40
+alignment = 1
+
+[node name="Step1" type="VBoxContainer" parent="HUD/SafeArea/HudRoot/TutorialOverlay/Center/Card/CardMargin/CardBox/Steps"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="Chip1" type="PanelContainer" parent="HUD/SafeArea/HudRoot/TutorialOverlay/Center/Card/CardMargin/CardBox/Steps/Step1"]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/panel = SubResource("sb_step_chip")
+
+[node name="Num1" type="Label" parent="HUD/SafeArea/HudRoot/TutorialOverlay/Center/Card/CardMargin/CardBox/Steps/Step1/Chip1"]
+layout_mode = 2
+text = "1"
+label_settings = SubResource("ls_step_num")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Cap1" type="Label" parent="HUD/SafeArea/HudRoot/TutorialOverlay/Center/Card/CardMargin/CardBox/Steps/Step1"]
+layout_mode = 2
+text = "TAP BODY"
+label_settings = SubResource("ls_step_cap")
+horizontal_alignment = 1
+
+[node name="Step2" type="VBoxContainer" parent="HUD/SafeArea/HudRoot/TutorialOverlay/Center/Card/CardMargin/CardBox/Steps"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="Chip2" type="PanelContainer" parent="HUD/SafeArea/HudRoot/TutorialOverlay/Center/Card/CardMargin/CardBox/Steps/Step2"]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/panel = SubResource("sb_step_chip")
+
+[node name="Num2" type="Label" parent="HUD/SafeArea/HudRoot/TutorialOverlay/Center/Card/CardMargin/CardBox/Steps/Step2/Chip2"]
+layout_mode = 2
+text = "2"
+label_settings = SubResource("ls_step_num")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Cap2" type="Label" parent="HUD/SafeArea/HudRoot/TutorialOverlay/Center/Card/CardMargin/CardBox/Steps/Step2"]
+layout_mode = 2
+text = "TAP SURFACE"
+label_settings = SubResource("ls_step_cap")
+horizontal_alignment = 1
+
+[node name="Step3" type="VBoxContainer" parent="HUD/SafeArea/HudRoot/TutorialOverlay/Center/Card/CardMargin/CardBox/Steps"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="Chip3" type="PanelContainer" parent="HUD/SafeArea/HudRoot/TutorialOverlay/Center/Card/CardMargin/CardBox/Steps/Step3"]
+custom_minimum_size = Vector2(96, 96)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_styles/panel = SubResource("sb_step_chip")
+
+[node name="Num3" type="Label" parent="HUD/SafeArea/HudRoot/TutorialOverlay/Center/Card/CardMargin/CardBox/Steps/Step3/Chip3"]
+layout_mode = 2
+text = "3"
+label_settings = SubResource("ls_step_num")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Cap3" type="Label" parent="HUD/SafeArea/HudRoot/TutorialOverlay/Center/Card/CardMargin/CardBox/Steps/Step3"]
+layout_mode = 2
+text = "BLEND IN"
+label_settings = SubResource("ls_step_cap")
+horizontal_alignment = 1
+
+[node name="GotItButton" type="Button" parent="HUD/SafeArea/HudRoot/TutorialOverlay/Center/Card/CardMargin/CardBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(1, 0.984, 0.957, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.984, 0.957, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 0.984, 0.957, 1)
+theme_override_fonts/font = SubResource("fv_caps")
+theme_override_font_sizes/font_size = 38
+theme_override_styles/focus = SubResource("sb_button_focus")
+theme_override_styles/hover = SubResource("sb_button_normal")
+theme_override_styles/pressed = SubResource("sb_button_pressed")
+theme_override_styles/normal = SubResource("sb_button_normal")
+text = "GOT IT"
+
+[node name="DebugPanel" type="PanelContainer" parent="HUD/SafeArea/HudRoot"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 1
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 380.0
+offset_bottom = 190.0
+theme_override_styles/panel = SubResource("sb_card")
+
+[node name="DebugLabel" type="Label" parent="HUD/SafeArea/HudRoot/DebugPanel"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "debug"
+label_settings = SubResource("ls_hint")

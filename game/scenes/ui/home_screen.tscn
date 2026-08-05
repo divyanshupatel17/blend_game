@@ -1,0 +1,239 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/home_screen.gd" id="1_home"]
+[ext_resource type="Script" path="res://scripts/ui/blob_background.gd" id="2_blobs"]
+[ext_resource type="Script" path="res://scripts/ui/safe_area_container.gd" id="3_safe"]
+[ext_resource type="PackedScene" path="res://scenes/game/player_character.tscn" id="4_player"]
+
+[sub_resource type="FontVariation" id="fv_display"]
+variation_embolden = 0.9
+spacing_glyph = 14
+
+[sub_resource type="FontVariation" id="fv_caps"]
+variation_embolden = 0.4
+spacing_glyph = 6
+
+[sub_resource type="LabelSettings" id="ls_title"]
+font = SubResource("fv_display")
+font_size = 168
+font_color = Color(0.227, 0.196, 0.169, 1)
+shadow_size = 10
+shadow_color = Color(0.227, 0.196, 0.169, 0.12)
+shadow_offset = Vector2(0, 8)
+
+[sub_resource type="LabelSettings" id="ls_tagline"]
+font_size = 42
+font_color = Color(0.227, 0.196, 0.169, 0.72)
+
+[sub_resource type="LabelSettings" id="ls_chip"]
+font = SubResource("fv_caps")
+font_size = 30
+font_color = Color(0.227, 0.196, 0.169, 0.85)
+
+[sub_resource type="StyleBoxFlat" id="sb_chip"]
+bg_color = Color(1, 0.992, 0.969, 0.9)
+corner_radius_top_left = 30
+corner_radius_top_right = 30
+corner_radius_bottom_right = 30
+corner_radius_bottom_left = 30
+content_margin_left = 34.0
+content_margin_top = 14.0
+content_margin_right = 34.0
+content_margin_bottom = 14.0
+shadow_color = Color(0.227, 0.196, 0.169, 0.06)
+shadow_size = 12
+shadow_offset = Vector2(0, 5)
+
+[sub_resource type="StyleBoxFlat" id="sb_preview_disc"]
+bg_color = Color(0.89, 0.773, 0.635, 0.75)
+corner_radius_top_left = 180
+corner_radius_top_right = 180
+corner_radius_bottom_right = 180
+corner_radius_bottom_left = 180
+
+[sub_resource type="StyleBoxFlat" id="sb_play_normal"]
+bg_color = Color(0.851, 0.416, 0.263, 1)
+corner_radius_top_left = 75
+corner_radius_top_right = 75
+corner_radius_bottom_right = 75
+corner_radius_bottom_left = 75
+content_margin_left = 90.0
+content_margin_top = 42.0
+content_margin_right = 90.0
+content_margin_bottom = 42.0
+shadow_color = Color(0.851, 0.416, 0.263, 0.3)
+shadow_size = 22
+shadow_offset = Vector2(0, 11)
+
+[sub_resource type="StyleBoxFlat" id="sb_play_pressed"]
+bg_color = Color(0.753, 0.353, 0.216, 1)
+corner_radius_top_left = 75
+corner_radius_top_right = 75
+corner_radius_bottom_right = 75
+corner_radius_bottom_left = 75
+content_margin_left = 90.0
+content_margin_top = 42.0
+content_margin_right = 90.0
+content_margin_bottom = 42.0
+shadow_color = Color(0.851, 0.416, 0.263, 0.2)
+shadow_size = 6
+shadow_offset = Vector2(0, 4)
+
+[sub_resource type="StyleBoxEmpty" id="sb_focus"]
+
+[node name="HomeScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_home")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.965, 0.937, 0.894, 1)
+
+[node name="Blobs" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("2_blobs")
+
+[node name="SafeArea" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("3_safe")
+
+[node name="Layout" type="MarginContainer" parent="SafeArea"]
+layout_mode = 2
+theme_override_constants/margin_left = 56
+theme_override_constants/margin_top = 40
+theme_override_constants/margin_right = 56
+theme_override_constants/margin_bottom = 36
+
+[node name="Column" type="VBoxContainer" parent="SafeArea/Layout"]
+layout_mode = 2
+
+[node name="TopRow" type="HBoxContainer" parent="SafeArea/Layout/Column"]
+layout_mode = 2
+
+[node name="BestChip" type="PanelContainer" parent="SafeArea/Layout/Column/TopRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_styles/panel = SubResource("sb_chip")
+
+[node name="BestLabel" type="Label" parent="SafeArea/Layout/Column/TopRow/BestChip"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "BEST 0"
+label_settings = SubResource("ls_chip")
+
+[node name="TopRowSpacer" type="Control" parent="SafeArea/Layout/Column/TopRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="SoundButton" type="Button" parent="SafeArea/Layout/Column/TopRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.227, 0.196, 0.169, 0.85)
+theme_override_colors/font_pressed_color = Color(0.227, 0.196, 0.169, 1)
+theme_override_colors/font_hover_color = Color(0.227, 0.196, 0.169, 1)
+theme_override_colors/font_focus_color = Color(0.227, 0.196, 0.169, 0.85)
+theme_override_fonts/font = SubResource("fv_caps")
+theme_override_font_sizes/font_size = 30
+theme_override_styles/focus = SubResource("sb_focus")
+theme_override_styles/hover = SubResource("sb_chip")
+theme_override_styles/pressed = SubResource("sb_chip")
+theme_override_styles/normal = SubResource("sb_chip")
+text = "SOUND ON"
+
+[node name="TopSpacer" type="Control" parent="SafeArea/Layout/Column"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.0
+
+[node name="TitleLabel" type="Label" parent="SafeArea/Layout/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "BLEND"
+label_settings = SubResource("ls_title")
+horizontal_alignment = 1
+
+[node name="TaglineLabel" type="Label" parent="SafeArea/Layout/Column"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Hide in plain sight."
+label_settings = SubResource("ls_tagline")
+horizontal_alignment = 1
+
+[node name="MidSpacer" type="Control" parent="SafeArea/Layout/Column"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.0
+
+[node name="PreviewWrap" type="CenterContainer" parent="SafeArea/Layout/Column"]
+layout_mode = 2
+
+[node name="PreviewHolder" type="Control" parent="SafeArea/Layout/Column/PreviewWrap"]
+custom_minimum_size = Vector2(360, 380)
+layout_mode = 2
+mouse_filter = 2
+
+[node name="PreviewDisc" type="Panel" parent="SafeArea/Layout/Column/PreviewWrap/PreviewHolder"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 10.0
+offset_bottom = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("sb_preview_disc")
+
+[node name="PreviewCharacter" parent="SafeArea/Layout/Column/PreviewWrap/PreviewHolder" instance=ExtResource("4_player")]
+unique_name_in_owner = true
+position = Vector2(180, 220)
+scale = Vector2(0.95, 0.95)
+
+[node name="BottomSpacer" type="Control" parent="SafeArea/Layout/Column"]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.0
+
+[node name="PlayWrap" type="CenterContainer" parent="SafeArea/Layout/Column"]
+layout_mode = 2
+
+[node name="PlayButton" type="Button" parent="SafeArea/Layout/Column/PlayWrap"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(620, 150)
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.984, 0.957, 1)
+theme_override_colors/font_pressed_color = Color(1, 0.984, 0.957, 1)
+theme_override_colors/font_hover_color = Color(1, 1, 1, 1)
+theme_override_colors/font_focus_color = Color(1, 0.984, 0.957, 1)
+theme_override_fonts/font = SubResource("fv_display")
+theme_override_font_sizes/font_size = 52
+theme_override_styles/focus = SubResource("sb_focus")
+theme_override_styles/hover = SubResource("sb_play_normal")
+theme_override_styles/pressed = SubResource("sb_play_pressed")
+theme_override_styles/normal = SubResource("sb_play_normal")
+text = "PLAY"
+
+[node name="FootSpacer" type="Control" parent="SafeArea/Layout/Column"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 30)
